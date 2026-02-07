@@ -1,0 +1,52 @@
+{
+  "api_mode": "modal",
+  "deployment": {
+    "local": {
+      "enabled": true,
+      "base_url": "http://localhost:8000",
+      "endpoints": {
+        "complete_analysis": "/api/complete_analysis",
+        "generate_speech": "/api/generate_speech",
+        "health": "/api/health",
+        "languages": "/api/languages",
+        "voices": "/api/voices"
+      }
+    },
+    "modal": {
+      "enabled": true,
+      "base_url": "https://techintern--news-gtts-api-fastapi-app.modal.run",
+      "timeout": 60,
+      "cold_start_timeout": 60,
+      "endpoints": {
+        "complete_analysis": "/complete_analysis",
+        "generate_speech": "/generate_speech",
+        "health": "/health",
+        "get_languages": "/get_languages"
+      },
+      "notes": "After deploying to Modal, update base_url with your actual Modal app URL"
+    }
+  },
+  "app_settings": {
+    "timeout": 180,
+    "api_timeout": 60,
+    "max_retries": 3,
+    "default_language": "en",
+    "default_voice": "neutral",
+    "default_speed": 1.0,
+    "default_quality": "high"
+  },
+  "instructions": {
+    "switch_to_modal": [
+      "1. Deploy to Modal: modal deploy modal_deploy.py",
+      "2. Copy your app URL from Modal output (e.g., https://yourapp--fastapi-app.modal.run)",
+      "3. Update 'modal.base_url' above with your actual URL",
+      "4. Change 'api_mode' from 'local' to 'modal'",
+      "5. Restart Streamlit: streamlit run app.py"
+    ],
+    "switch_to_local": [
+      "1. Start local API: python api.py",
+      "2. Change 'api_mode' from 'modal' to 'local'",
+      "3. Restart Streamlit: streamlit run app.py"
+    ]
+  }
+}
